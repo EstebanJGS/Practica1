@@ -1,75 +1,49 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:text="'Detalle: <' + ${etiqueta.nombre} + '>'">Detalle Etiqueta</title>
+    <title>Detalle de Etiqueta</title>
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; background-color: #f4f4f9; margin: 0; padding: 20px; }
-        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        .header { border-bottom: 2px solid #004c99; margin-bottom: 20px; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-        .badge { background: #004c99; color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.9em; }
-        .info-section { margin-bottom: 20px; }
-        h3 { color: #333; margin-bottom: 5px; }
-        pre { background: #272822; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto; }
-        .render-box { border: 2px dashed #ccc; padding: 20px; background: #fafafa; border-radius: 5px; margin-top: 10px; }
-        .navigation { margin-top: 30px; display: flex; justify-content: space-between; border-top: 1px solid #eee; padding-top: 20px; }
-        .btn { text-decoration: none; color: white; background: #004c99; padding: 10px 20px; border-radius: 5px; transition: background 0.3s; }
-        .btn:hover { background: #003366; }
-        .btn.secondary { background: #6c757d; }
-        .btn.disabled { background: #ccc; pointer-events: none; }
+        body { font-family: sans-serif; padding: 20px; line-height: 1.6; }
+        .container { max-width: 800px; margin: 0 auto; }
+        .card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+        .label { font-weight: bold; color: #555; }
+        pre { background: #f4f4f4; padding: 15px; border-radius: 5px; overflow-x: auto; border: 1px solid #ccc; }
+        .render-box { border: 2px dashed #007bff; padding: 20px; margin-top: 10px; background: #fff; }
+        .nav-links { margin-top: 20px; display: flex; justify-content: space-between; }
+        a { text-decoration: none; color: #007bff; font-weight: bold; }
+        a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
+    <div class="container">
+        <div class="card">
+            <h1 th:text="${etiqueta.nombre}">Nombre Etiqueta</h1>
+            <p><span class="label">Categoría:</span> <span th:text="${etiqueta.categoria}"></span></p>
+            <p><span class="label">Descripción:</span> <span th:text="${etiqueta.descripcion}"></span></p>
 
-<div class="container">
-    <div class="header">
-        <h1 th:text="'Etiqueta <' + ${etiqueta.nombre} + '>'"></h1>
-        <span class="badge" th:text="${etiqueta.categoria}">Categoría</span>
-    </div>
+            <h3>Sintaxis</h3>
+            <!-- USO DE th:utext PARA INTERPRETAR ENTIDADES HTML -->
+            <pre><code th:utext="${etiqueta.sintaxis}"></code></pre>
 
-    <div class="info-section">
-        <h3>Descripción</h3>
-        <p th:text="${etiqueta.descripcion}"></p>
-    </div>
+            <h3>Atributos Comunes</h3>
+            <p th:text="${etiqueta.atributos}"></p>
 
-    <div class="info-section">
-        <h3>Sintaxis</h3>
-        <code th:text="${etiqueta.sintaxis}"></code>
-    </div>
+            <h3>Ejemplo de Código</h3>
+            <!-- USO DE th:utext PARA RESPETAR SALTOS DE LÍNEA Y FORMATO -->
+            <pre><code th:utext="${etiqueta.ejemploCodigo}"></code></pre>
 
-    <div class="info-section">
-        <h3>Atributos Relevantes</h3>
-        <p><i><span th:text="${etiqueta.atributos}"></span></i></p>
-    </div>
+            <h3>Resultado Visual (Renderizado)</h3>
+            <!-- USO DE th:utext PARA DIBUJAR EL HTML REAL -->
+            <div class="render-box" th:utext="${etiqueta.ejemploRenderizado}"></div>
+        </div>
 
-    <div class="info-section">
-        <h3>Ejemplo de Código</h3>
-        <pre><code th:text="${etiqueta.ejemploCodigo}"></code></pre>
-    </div>
-
-    <div class="info-section">
-        <h3>Resultado Visual (Renderizado)</h3>
-        <div class="render-box">
-            <div th:utext="${etiqueta.ejemploRenderizado}"></div>
+        <div class="nav-links">
+            <a th:if="${anterior != null}" th:href="@{'/etiqueta/' + ${anterior.nombre}}">&larr; Anterior</a>
+            <a th:href="@{/}">Volver al Listado</a>
+            <a th:if="${siguiente != null}" th:href="@{'/etiqueta/' + ${siguiente.nombre}}">Siguiente &rarr;</a>
         </div>
     </div>
-
-    <div class="navigation">
-        <a th:if="${anterior != null}" 
-            th:href="@{/etiqueta/{nombre}(nombre=${anterior.nombre})}" 
-            class="btn secondary" 
-            th:text="'← ' + ${anterior.nombre}">Anterior</a>
-        <span th:unless="${anterior != null}" class="btn disabled">← Inicio</span>
-
-        <a th:href="@{/}" class="btn">Volver al Índice</a>
-
-        <a th:if="${siguiente != null}" 
-            th:href="@{/etiqueta/{nombre}(nombre=${siguiente.nombre})}" 
-            class="btn secondary" 
-            th:text="${siguiente.nombre} + ' →'">Siguiente</a>
-        <span th:unless="${siguiente != null}" class="btn disabled">Fin →</span>
-    </div>
-</div>
-
 </body>
 </html>
